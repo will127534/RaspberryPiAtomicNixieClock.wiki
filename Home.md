@@ -1,4 +1,4 @@
-# Nixie Atomic Clock
+# Raspberry Pi Nixie Atomic Clock
 
 <img src="https://i.imgur.com/K8xKzDb.jpg" width=50% height=50% />  
 
@@ -11,7 +11,7 @@
 The core of the project and the main reason I started this project is this miniature atomic clock I picked up from eBay a couple of years back. This is the atomic clock I can integrate into my nixie clock in a reasonable power (~5W) and size (51mm x 51mm) requirement. 
 <img src="https://i.imgur.com/AWIKEOg.jpg" width=50% height=50% />  
 
-I collected two of them, but unfortunately, the first one doesn't reliably lock, so I tear it apart, and this is what the internal component looks like:
+I collected two of them, but unfortunately, the first one doesn't reliably lock, so I tear it apart, and this is what the internal component looks like:  
 <img src="https://i.imgur.com/hWFkc32.jpg" width=50% height=50% />  
 
 You can see the VCO, PLL, ADC, DAC, and output DDS.  
