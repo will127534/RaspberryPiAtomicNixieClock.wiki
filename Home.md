@@ -1,6 +1,6 @@
 # Raspberry Pi Nixie Atomic Clock
 
-<img src="https://i.imgur.com/K8xKzDb.jpg" width=50% height=50% />  
+<img src="https://i.imgur.com/K8xKzDb.jpg" width=80% height=80% />  
 
 ## Sys Arch
 <img src="https://i.imgur.com/zrFgwyR.jpg" width=80% height=80% />  
@@ -8,23 +8,23 @@
 ## Atomic Clock
 ### Introduction
 
-The core of the project and the main reason I started this project is this miniature atomic clock I picked up from eBay a couple of years back. This is the atomic clock I can integrate into my nixie clock in a reasonable power (~5W) and size (51mm x 51mm) requirement. 
-<img src="https://i.imgur.com/AWIKEOg.jpg" width=50% height=50% />  
+The core of the project and the main reason I started this project is this miniature atomic clock I picked up from eBay a couple of years back. This is the atomic clock I can integrate into my nixie clock in a reasonable power (~5W) and size (51mm x 51mm) requirement.  
+<img src="https://i.imgur.com/AWIKEOg.jpg" width=80% height=80% />  
 
 I collected two of them, but unfortunately, the first one doesn't reliably lock, so I tear it apart, and this is what the internal component looks like:  
-<img src="https://i.imgur.com/hWFkc32.jpg" width=50% height=50% />  
+<img src="https://i.imgur.com/hWFkc32.jpg" width=80% height=80% />  
 
 You can see the VCO, PLL, ADC, DAC, and output DDS.  
-<img src="https://i.imgur.com/R5MAKdu.jpg" width=50% height=50% />  
+<img src="https://i.imgur.com/R5MAKdu.jpg" width=80% height=80% />  
 
 And this is the laser + physics package.  
-<img src="https://i.imgur.com/ic7vWHZ.jpg" width=50% height=50% />  
+<img src="https://i.imgur.com/ic7vWHZ.jpg" width=80% height=80% />  
 
 Not surprisingly, this type of Rb clock (Coherent Population Trap*1) doesn't perform as well as other "standard Rb based Atomic clock," 3x10E-11 (1s), 1.6x10E-11 (10s), 8x10E-12 (100s). But I still have the bragging right to claim this is an atomic clock.
 
 Although it should be an easy integration, heat dissipation is an issue. On my testing board, if there is no additional airflow or heatsink, this clock can go all the way to 60-degree range, which is far too close to the limit of 70 operation limit.
 For the longevity sake and to make it cooler, I've got a CNC heatsink, and it is contacting the atomic clock through the cut-out underneath and Thermal Conductive Pads.  
-<img src="https://i.imgur.com/g0FqmAZ.jpg" width=50% height=50% />  
+<img src="https://i.imgur.com/g0FqmAZ.jpg" width=80% height=80% />  
 
 I also placed a TMP117 between the board and MAC to ensure the temperature measurement is accurate. 
 But to be sure the heat dissipation is enough, I leave a cut-out for a Fan.
@@ -32,7 +32,7 @@ But to be sure the heat dissipation is enough, I leave a cut-out for a Fan.
 Also, as the first image show, I have an aluminum enclosure; the goal for the outline is to get closer to the "[Divergence Meter](https://steins-gate.fandom.com/wiki/Divergence_Meter)" in the animate "Steins;Gate." 
 
 ### GPS discipline  
-<img src="https://i.imgur.com/MylZTvy.jpg" width=50% height=50% />  
+<img src="https://i.imgur.com/MylZTvy.jpg" width=80% height=80% />  
 
 The GPS module providing the PPS is NEO-M8T, a specialized timing series but smaller than traditional LEA modules. I did look into the latest and greatest ZED-F9T, but I don't have the board space left nor my pocket.
 
@@ -41,12 +41,12 @@ Time measuring in a high-level structure is similar to [TICC](https://www.febo.c
 The reading is then captured by FPGA and send back to RPI. After correcting the GPS PPS sawtooth error, the data is then sent to the calibration module.
 
 Here is the resulting plot of the uncorrected and corrected PPS duration measurement.  
-<img src="https://i.imgur.com/S7kvhkP.jpg" width=50% height=50% />  
+<img src="https://i.imgur.com/S7kvhkP.jpg" width=80% height=80% />  
 
 The discipline algorithm currently is a simple error accumulator and sends the FEC adjustment digitally to MAC.
 
 Here are some of the results:
-ADEV, MDEV plot of the PPS. Calculated and plotted by Matlab script provided by M. A. Hopcroft *2
+ADEV, MDEV plot of the PPS. Calculated and plotted by Matlab script provided by M. A. Hopcroft *2  
 <img src="https://i.imgur.com/3t7d1Nl.jpg" width="800"  />  
 <img src="https://i.imgur.com/e12BZHD.jpg" width="800"  />  
 
@@ -69,13 +69,13 @@ Calibration is done by comparing the AC mains Vrms measurement from 34410A and s
 
 ### Some interesting result
 California doesn't have a reliable power grid, thanks to PG&E, so I did capture some power outage waveform.
-<img src="https://i.imgur.com/TpGnuX1.jpg" width=50% height=50% />  
-<img src="https://i.imgur.com/5QBKQeQ.jpg" width=50% height=50% />  
+<img src="https://i.imgur.com/TpGnuX1.jpg" width=80% height=80% />  
+<img src="https://i.imgur.com/5QBKQeQ.jpg" width=80% height=80% />  
 
 ## Nixie Tube
 This might be the least interesting part, so I'm just going to say that the brightness control is a PDM signal generated by the FPGA to maintain the display under low brightness cause I don't want to add additional light bulbs in the dark while I'm sleeping. Nixie tube has a minimum on-time requirement for the digit to turn on entirely, so typically, when people using PWM, it's either you accept the low PWM frequency or the brightness can't go down to a certain degree. But by using PDM instead of PWM, the brightness can scale down further.
 Here is a comparison using PDM and PWM. (Camera setting is the same.)
-<img src="https://i.imgur.com/COOWdHC.jpg" width=50% height=50% />  
+<img src="https://i.imgur.com/COOWdHC.jpg" width=80% height=80% />  
 
 The high voltage switch IC is HV5623, and it is also controlled directly by the FPGA.
 
