@@ -52,7 +52,8 @@ ADEV, MDEV plot of the PPS. Calculated and plotted by Matlab script provided by 
 ### Issues
 The main issue I have right now is the discipline algorithm. Initially, I'm using a PID loop, but it turns out a simple error accumulator works better...  
 <img src="https://i.imgur.com/I8tj5V4.jpg" width="800"  />  
-The second issue is that PTP support is not complete on Raspberry Pi 4 Compute Module. I have the PTP input connected to FPGA, but I am still can't use it as my PTP main clock.
+The second issue is that PTP support is not complete on Raspberry Pi 4 Compute Module. I have the PTP input connected to FPGA, but I am still can't use it as my PTP main clock.  
+https://github.com/raspberrypi/linux/issues/4151
 
 Thirdly, while researching discipline algorithm, [jackson-labs LNRB manual](http://www.jackson-labs.com/assets/uploads/main/Low_Noise_Rubidium_user_manual.pdf) indicated the lousy phase noise profile this atomic clock has. It is bad enough that they even placed an OCXO just to filter out the noise. 
 
@@ -65,6 +66,7 @@ The structure is simple, an AC transformer provides a low voltage AC waveform, a
 
 ### Calibration
 Calibration is done by comparing the AC mains Vrms measurement from 34410A and simple linear regression. The voltage does span about 6V during a day (interestingly, higher voltage when low power demand in the region and vice versa, maybe the resistance in the power line is causing this?)
+<img src="https://i.imgur.com/BISWYLH.jpg" width=30% height=30% />  
 
 ### Some interesting result
 California doesn't have a reliable power grid, thanks to PG&E, so I did capture some power outage waveform.
