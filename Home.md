@@ -47,12 +47,11 @@ The discipline algorithm currently is a simple error accumulator and sends the F
 
 Here are some of the results:
 ADEV, MDEV plot of the PPS. Calculated and plotted by Matlab script provided by M. A. Hopcroft *2  
-<img src="https://i.imgur.com/3t7d1Nl.jpg" width="800"  />  
-<img src="https://i.imgur.com/e12BZHD.jpg" width="800"  />  
+<img src="https://i.imgur.com/lWnVdFT.jpg" width="800"  />  
 
 ### Issues
-The main issue I have right now is the discipline algorithm. Initially, I'm using a PID loop, but it turns out a simple error accumulator works better...
-
+The main issue I have right now is the discipline algorithm. Initially, I'm using a PID loop, but it turns out a simple error accumulator works better...  
+<img src="https://i.imgur.com/I8tj5V4.jpg" width="800"  />  
 The second issue is that PTP support is not complete on Raspberry Pi 4 Compute Module. I have the PTP input connected to FPGA, but I am still can't use it as my PTP main clock.
 
 Thirdly, while researching discipline algorithm, [jackson-labs LNRB manual](http://www.jackson-labs.com/assets/uploads/main/Low_Noise_Rubidium_user_manual.pdf) indicated the lousy phase noise profile this atomic clock has. It is bad enough that they even placed an OCXO just to filter out the noise. 
