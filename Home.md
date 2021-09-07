@@ -65,8 +65,8 @@ Lastly, it's more of a conceptual question I have. GPSDO can correct frequency e
 The structure is simple, an AC transformer provides a low voltage AC waveform, and an ADC8681 16bit ADC is sampling it directly at a 50Khz rate. The data is then going through FPGA internal FIFO and processed by Raspberry Pi. The timing comes from the atomic clock to ensure the frequency accuracy of the mains voltage.
 
 ### Calibration
-Calibration is done by comparing the AC mains Vrms measurement from 34410A and simple linear regression. The voltage does span about 6V during a day (interestingly, higher voltage when low power demand in the region and vice versa, maybe the resistance in the power line is causing this?)
-<img src="https://i.imgur.com/BISWYLH.jpg" width=30% height=30% />  
+Calibration is done by comparing the AC mains Vrms measurement from 34410A and simple linear regression. The voltage does span about 6V during a day (interestingly, higher voltage when low power demand in the region and vice versa, maybe the resistance in the power line is causing this?)  
+<img src="https://i.imgur.com/BISWYLH.jpg" width=50% height=50% />  
 
 ### Some interesting result
 California doesn't have a reliable power grid, thanks to PG&E, so I did capture some power outage waveform.
