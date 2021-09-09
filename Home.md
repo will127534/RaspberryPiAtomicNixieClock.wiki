@@ -68,7 +68,7 @@ Lastly, it's more of a conceptual question I have. GPSDO can correct frequency e
 The structure is simple, an AC transformer provides a low voltage AC waveform, and an ADC8681 16bit ADC is sampling it directly at a 50Khz rate. The data is then going through FPGA internal FIFO and processed by Raspberry Pi. The timing comes from the atomic clock to ensure the frequency accuracy of the mains voltage. Data is then stored in the 256G NVMe drive in the clock, and it will keep about 7 days recent waveform data. And just noted here that low capacity NVMe drive is actually quite reasonable priced given the performance and longevity, and I bet most computer enthusiast have some low capacity NVMe hanging around. And I love Raspberry Pi 4 compute module have the PCIe to utilize those.  
 
 ### Calibration
-Calibration is done by comparing the AC mains Vrms measurement from 34410A and simple linear regression. The voltage does span about 6V during a day (interestingly, higher voltage when low power demand in the region and vice versa, maybe the resistance in the power line is causing this?)  
+Calibration is done by comparing the AC mains Vrms measurement from Keysight 34410A and simple linear regression. The voltage does span about 6V during a day (interestingly, higher voltage when low power demand in the region and vice versa, maybe the resistance in the power line is causing this?)  
 <img src="https://i.imgur.com/BISWYLH.jpg" width=50% height=50% />  
 <img src="https://i.imgur.com/jqUseYu.jpg" width=100% height=100% />  
 
@@ -82,7 +82,7 @@ This might be the least interesting part, so I'm just going to say that the brig
 Here is a comparison using PDM and PWM. (Camera setting is the same.)  
 <img src="https://i.imgur.com/COOWdHC.jpg" width=80% height=80% />  
 
-The high voltage switch IC is HV5623, and it is also controlled directly by the FPGA.
+The high voltage switch IC is HV5623 to simplify the control and board space, also it is controlled directly by the FPGA. To ensure the timing, FPGA will assert the loaded to registers in HV5623 once PPS raised and output the next "frame" to the chip immediately after.
 
 ## MISC
 * The WiFi antenna is on the top board.
