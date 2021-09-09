@@ -22,7 +22,7 @@ And this is the laser + physics package.
 <img src="https://i.imgur.com/ic7vWHZ.jpg" width=80% height=80% />  
 
 Not surprisingly, this type of Rb clock (Coherent Population Trap*1) doesn't perform as well as other "standard Rb based Atomic clock," 3x10E-11 (1s), 1.6x10E-11 (10s), 8x10E-12 (100s). But I still have the bragging right to claim this is an atomic clock, and thankfully my second SA.31m is working just fine.  
-<img src="https://i.imgur.com/VozAHVo.jpg" width=100% height=100% />  
+<img src="https://i.imgur.com/nBTmPy5.jpg" width=100% height=100% />  
 
 Although it should be an easy integration, heat dissipation is an issue. On my testing board, if there is no additional airflow or heatsink, this clock can go all the way to 60-degree range, which is far too close to the limit of 70 operation limit.
 For the longevity sake and to make it cooler, I've got a CNC heatsink, and it is contacting the atomic clock through the cut-out underneath and Thermal Conductive Pads.  
