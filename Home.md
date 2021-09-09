@@ -9,7 +9,7 @@
 ## Atomic Clock
 ### Introduction
 
-The core of the project and the main reason I started this project is this miniature atomic clock I picked up from eBay a couple of years back. This is the atomic clock I can integrate into my nixie clock in a reasonable power (~5W) and size (51mm x 51mm) requirement.  
+The core of the project and the main reason I started this project is this miniature atomic clock I picked up from eBay a couple of years back. This is the atomic clock I can integrate into my nixie clock in a reasonable power (~5W) and size (51mm x 51mm) requirement. What's better is that it is designed as pin to pin replacement for existing OCXO, so it is easy to just use a standard OCXO for testing.   
 <img src="https://i.imgur.com/AWIKEOg.jpg" width=80% height=80% />  
 
 I collected two of them, but unfortunately, the first one doesn't reliably lock, so I tear it apart, and this is what the internal component looks like:  
@@ -21,7 +21,7 @@ You can see the VCO, PLL, ADC, DAC, and output DDS.
 And this is the laser + physics package.  
 <img src="https://i.imgur.com/ic7vWHZ.jpg" width=80% height=80% />  
 
-Not surprisingly, this type of Rb clock (Coherent Population Trap*1) doesn't perform as well as other "standard Rb based Atomic clock," 3x10E-11 (1s), 1.6x10E-11 (10s), 8x10E-12 (100s). But I still have the bragging right to claim this is an atomic clock.
+Not surprisingly, this type of Rb clock (Coherent Population Trap*1) doesn't perform as well as other "standard Rb based Atomic clock," 3x10E-11 (1s), 1.6x10E-11 (10s), 8x10E-12 (100s). But I still have the bragging right to claim this is an atomic clock, and thankfully my second SA.31m is working just fine.
 
 Although it should be an easy integration, heat dissipation is an issue. On my testing board, if there is no additional airflow or heatsink, this clock can go all the way to 60-degree range, which is far too close to the limit of 70 operation limit.
 For the longevity sake and to make it cooler, I've got a CNC heatsink, and it is contacting the atomic clock through the cut-out underneath and Thermal Conductive Pads.  
