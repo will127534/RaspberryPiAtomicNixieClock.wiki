@@ -50,7 +50,7 @@ The discipline algorithm currently is a simple error accumulator and sends the F
 Here are some of the results:
 ADEV, MDEV plot of the PPS. Calculated and plotted by Matlab script provided by M. A. Hopcroft *2  
 <img src="https://i.imgur.com/lWnVdFT.jpg" width="800"  />  
-<img src="https://i.imgur.com/K7SvJug.jpg" width=80% height=80% />  
+<img src="https://i.imgur.com/K7SvJug.jpg" width=100% height=100% />  
 
 ### Issues
 The main issue I have right now is the discipline algorithm. Initially, I'm using a PID loop, but it turns out a simple error accumulator works better...  
