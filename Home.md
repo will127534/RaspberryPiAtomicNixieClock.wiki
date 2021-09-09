@@ -1,4 +1,4 @@
-# Raspberry Pi Nixie Atomic Clock
+# Raspberry Pi Atomic Nixie Clock
 
 <img src="https://i.imgur.com/K8xKzDb.jpg" width=80% height=80% />  
 <img src="https://i.imgur.com/vn76Owb.jpg" width=80% height=80% />  
