@@ -9,7 +9,7 @@
 ## Atomic Clock
 ### Introduction
 
-The core of the project and the main reason I started this project is this miniature atomic clock I picked up from eBay a couple of years back. This is the atomic clock I can integrate into my nixie clock in a reasonable power (~5W) and size (51mm x 51mm) requirement. What's better is that it is designed as pin to pin replacement for existing OCXO, so it is easy to just use a standard OCXO for testing.   
+The core of the project and the main reason I started this project is this miniature atomic clock I picked up from eBay a couple of years back. This is the atomic clock I can integrate into my nixie clock in a reasonable power (~5W) and size (51mm x 51mm) requirement. What's better is that it is designed as pin to pin replacement for existing OCXO, so it is easy to just use a standard OCXO for testing. It will also serve as my frequency standard in my Lab.   
 <img src="https://i.imgur.com/AWIKEOg.jpg" width=80% height=80% />  
 
 I collected two of them, but unfortunately, the first one doesn't reliably lock, so I tear it apart, and this is what the internal component looks like:  
